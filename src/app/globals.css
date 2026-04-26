@@ -1,0 +1,212 @@
+@import "tailwindcss";
+
+:root {
+  --background: #090b12;
+  --foreground: #f5f1ff;
+  --panel: #111320;
+  --panel-soft: #17182a;
+  --panel-strong: #10111a;
+  --accent: #8d4dff;
+  --accent-soft: #b278ff;
+  --text-muted: #a39ab8;
+  --line: rgba(255, 255, 255, 0.08);
+  --success: #32c770;
+  --shadow-lg: 0 36px 90px rgba(0, 0, 0, 0.42);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-mono: "Consolas", "Courier New", monospace;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 76% 88%, rgba(123, 54, 255, 0.26), transparent 20%),
+    radial-gradient(circle at 100% 0%, rgba(127, 52, 255, 0.14), transparent 18%),
+    radial-gradient(circle at 8% 18%, rgba(30, 32, 46, 0.25), transparent 22%),
+    linear-gradient(180deg, #090b12 0%, #0a0e17 100%);
+  z-index: -2;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+button,
+a,
+[role="button"],
+summary,
+input[type="checkbox"],
+input[type="radio"],
+.sf-select-button,
+.sf-select-item {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+::selection {
+  background: rgba(240, 125, 34, 0.3);
+}
+
+.panel-card {
+  background: linear-gradient(180deg, rgba(59, 49, 91, 0.96), rgba(51, 42, 80, 0.96));
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow-lg);
+}
+
+.sf-shell {
+  background:
+    radial-gradient(circle at 78% 96%, rgba(106, 42, 255, 0.2), transparent 22%),
+    radial-gradient(circle at 100% 10%, rgba(124, 48, 255, 0.16), transparent 18%),
+    linear-gradient(180deg, #090b12 0%, #0a0c14 100%);
+}
+
+.sf-frame {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  background:
+    linear-gradient(180deg, rgba(18, 17, 28, 0.98), rgba(10, 11, 18, 0.98)),
+    linear-gradient(135deg, rgba(125, 55, 255, 0.14), transparent 45%);
+  box-shadow: 0 40px 100px rgba(0, 0, 0, 0.52);
+}
+
+.sf-topbar {
+  background:
+    linear-gradient(90deg, rgba(17, 16, 26, 0.98) 0%, rgba(50, 18, 83, 0.92) 100%);
+}
+
+.sf-nav {
+  background:
+    linear-gradient(90deg, rgba(21, 18, 34, 0.96) 0%, rgba(27, 16, 45, 0.96) 100%);
+}
+
+.sf-panel {
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  background:
+    linear-gradient(180deg, rgba(19, 21, 32, 0.94), rgba(13, 15, 24, 0.94));
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.28);
+}
+
+.sf-input {
+  width: 100%;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.9rem 1rem;
+  color: white;
+  outline: none;
+}
+
+.sf-input::placeholder {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.sf-input:focus {
+  border-color: rgba(149, 90, 255, 0.48);
+  box-shadow: 0 0 0 3px rgba(141, 77, 255, 0.12);
+}
+
+.sf-select-button {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.9rem 1rem;
+  color: white;
+}
+
+.sf-select-menu {
+  position: absolute;
+  z-index: 20;
+  top: calc(100% + 0.5rem);
+  width: 100%;
+  max-height: min(320px, 45vh);
+  overflow-x: hidden;
+  overflow-y: auto;
+  isolation: isolate;
+  border-radius: 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: #4a3a67;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.42);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.sf-select-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 1rem;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.82);
+  transition: background-color 120ms ease;
+}
+
+.sf-select-item:hover {
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.sf-select-menu::-webkit-scrollbar {
+  width: 8px;
+}
+
+.sf-select-menu::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sf-select-menu::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+
+.soft-border {
+  border: 1px solid var(--line);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.orange-glow {
+  box-shadow: 0 0 0 1px rgba(240, 125, 34, 0.25), 0 10px 30px rgba(240, 125, 34, 0.2);
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
